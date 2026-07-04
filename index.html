@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#FFFFFF">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>باغ آرامش | تست‌های روانشناسی</title>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
+    <style>
+        :root {
+            --green: #21FFCE;
+            --green-dark: rgb(6, 120, 86);
+            --green-deep: #0A1628;
+            --green-glass: rgba(33,255,206,0.12);
+            --green-glass-strong: rgba(33,255,206,0.25);
+            --white: #FFFFFF;
+            --white-glass: rgba(255,255,255,0.9);
+            --bg: #FFFFFF;
+            --bg-alt: #F8FAFB;
+            --bg-warm: #FFFDF8;
+            --text: #1A1A1A;
+            --text-secondary: #666666;
+            --text-light: #999999;
+            --border: #E8ECF0;
+            --border-light: #F0F2F5;
+            --shadow-xs: 0 1px 2px rgba(0,0,0,0.03);
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.05);
+            --shadow: 0 4px 20px rgba(0,0,0,0.07);
+            --shadow-lg: 0 12px 40px rgba(0,0,0,0.1);
+            --shadow-glow: 0 0 30px rgba(33,255,206,0.2);
+            --shadow-glow-strong: 0 0 50px rgba(33,255,206,0.35);
+            --radius-sm: 8px;
+            --radius: 14px;
+            --radius-lg: 20px;
+            --radius-xl: 28px;
+            --radius-full: 9999px;
+            --font: 'Vazirmatn', 'Tahoma', sans-serif;
+            --safe-bottom: env(safe-area-inset-bottom, 16px);
+            --transition: 0.3s cubic-bezier(0.4,0,0.2,1);
+            --transition-spring: 0.5s cubic-bezier(0.34,1.56,0.64,1);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+        body {
+            font-family: var(--font); background: var(--bg); color: var(--text);
+            font-size: 15px; line-height: 1.8; min-height: 100dvh;
+            -webkit-font-smoothing: antialiased; overflow-x: hidden;
+            display: flex; flex-direction: column;
+        }
+        ::selection { background: rgba(33,255,206,0.25); color: var(--text); }
+        ::-webkit-scrollbar { width: 0; }
+
+        /* ==================== هدر ==================== */
+        .header { position: sticky; top: 0; z-index: 100; background: var(--white-glass); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid transparent; transition: all var(--transition); flex-shrink: 0; }
+        .header.scrolled { border-bottom-color: var(--border); box-shadow: var(--shadow-sm); }
+        .header-inner { max-width: 1300px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+        .logo-area { display: flex; align-items: center; gap: 8px; flex-shrink: 0; text-decoration: none; color: var(--text); transition: var(--transition); }
+        .logo-area:hover { opacity: 0.8; }
+        .logo-icon { font-size: 26px; } .logo-icon img { width: 32px; height: 32px; object-fit: contain; }
+        .logo-text { font-size: 19px; font-weight: 900; letter-spacing: -0.5px; }
+        .logo-dot { width: 7px; height: 7px; background: var(--green); border-radius: 50%; animation: logoPulse 2.5s ease-in-out infinite; }
+        @keyframes logoPulse { 0%,100% { box-shadow: 0 0 4px rgba(33,255,206,0.3); } 50% { box-shadow: 0 0 16px rgba(33,255,206,0.7); } }
+        .desktop-nav { display: flex; gap: 2px; align-items: center; }
+        .desktop-nav a { padding: 8px 16px; border-radius: var(--radius-full); text-decoration: none; font-size: 13px; font-weight: 500; color: var(--text-secondary); transition: all var(--transition); white-space: nowrap; }
+        .desktop-nav a:hover, .desktop-nav a.active { color: var(--green-dark); background: var(--green-glass); }
+        .header-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+        .btn-login { padding: 10px 22px; border-radius: var(--radius-full); border: 1.5px solid var(--border); background: var(--white); font-family: var(--font); font-size: 13px; font-weight: 600; cursor: pointer; transition: all var(--transition); color: var(--text); }
+        .btn-login:hover { border-color: var(--green); background: var(--green-glass); }
+        .hamburger { display: none; width: 40px; height: 40px; border-radius: var(--radius-full); border: 1.5px solid var(--border); background: var(--white); cursor: pointer; align-items: center; justify-content: center; flex-direction: column; gap: 4px; }
+        .hamburger span { width: 18px; height: 2px; background: var(--text); border-radius: 1px; transition: all var(--transition); }
+        .hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(4px,4px); }
+        .hamburger.open span:nth-child(2) { opacity: 0; }
+        .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(4px,-4px); }
+        .mobile-menu { display: none; position: fixed; top: 60px; left: 0; right: 0; bottom: 0; background: var(--white); z-index: 99; padding: 20px; flex-direction: column; gap: 4px; overflow-y: auto; }
+        .mobile-menu.open { display: flex; }
+        .mobile-menu a { display: flex; align-items: center; gap: 10px; padding: 15px 18px; border-radius: var(--radius); text-decoration: none; font-size: 15px; font-weight: 500; color: var(--text); border: 1px solid var(--border-light); transition: all var(--transition); }
+        .mobile-menu a:hover { background: var(--green-glass); border-color: var(--green); }
+        @media (max-width: 860px) { .desktop-nav, .header-actions { display: none; } .hamburger { display: flex; } .header-inner { padding: 8px 12px; } }
+
+        /* ==================== اسلایدر ==================== */
+        .hero-slider { width: 100%; height: 65vh; min-height: 400px; max-height: 700px; position: relative; overflow: hidden; flex-shrink: 0; }
+        .hero-slide { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity 1s cubic-bezier(0.4,0,0.2,1); }
+        .hero-slide.active { opacity: 1; }
+        .hero-slide-content { text-align: center; color: white; position: relative; z-index: 2; padding: 20px; max-width: 600px; }
+        .hero-slide-content h1 { font-size: clamp(24px,5vw,44px); font-weight: 900; margin-bottom: 10px; text-shadow: 0 2px 20px rgba(0,0,0,0.3); }
+        .hero-slide-content p { font-size: clamp(14px,2vw,17px); opacity: 0.9; text-shadow: 0 1px 10px rgba(0,0,0,0.2); }
+        .hero-slide-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.3); z-index: 1; }
+        .hero-dots { position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%); display: flex; gap: 10px; z-index: 3; }
+        .hero-dot { width: 12px; height: 12px; border-radius: 50%; background: rgba(255,255,255,0.5); border: none; cursor: pointer; transition: all var(--transition); }
+        .hero-dot.active { background: white; width: 36px; border-radius: 6px; }
+        .hero-arrows { position: absolute; top: 50%; transform: translateY(-50%); width: 100%; display: flex; justify-content: space-between; padding: 0 16px; z-index: 3; pointer-events: none; }
+        .hero-arrow { width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,0.25); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.3); color: white; font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center; pointer-events: auto; transition: all var(--transition); }
+        .hero-arrow:hover { background: rgba(255,255,255,0.4); }
+        @media (max-width: 600px) { .hero-slider { height: 45vh; min-height: 280px; } .hero-arrow { width: 36px; height: 36px; font-size: 14px; } }
+
+        /* ==================== محتوای اصلی ==================== */
+        .main-content { flex: 1 0 auto; }
+        .section { max-width: 1300px; margin: 0 auto; padding: 50px 20px; }
+        .section-header { text-align: center; margin-bottom: 32px; }
+        .section-label { display: inline-block; padding: 6px 16px; border-radius: var(--radius-full); background: var(--green-glass); color: var(--green-dark); font-size: 12px; font-weight: 700; margin-bottom: 10px; }
+        .section-title { font-size: clamp(20px,3vw,28px); font-weight: 800; margin-bottom: 6px; letter-spacing: -0.3px; }
+        .section-subtitle { color: var(--text-secondary); font-size: 14px; }
+
+        /* دسته‌بندی‌ها */
+        .categories-scroll { display: flex; gap: 12px; overflow-x: auto; -webkit-overflow-scrolling: touch; scroll-snap-type: x mandatory; padding: 8px 0 16px; }
+        .categories-scroll::-webkit-scrollbar { display: none; }
+        .category-item { flex-shrink: 0; scroll-snap-align: start; display: flex; flex-direction: column; align-items: center; gap: 8px; width: 90px; cursor: pointer; text-decoration: none; color: var(--text); transition: all var(--transition); }
+        .category-item:hover .category-circle { transform: translateY(-4px); box-shadow: var(--shadow-glow); }
+        .category-circle { width: 64px; height: 64px; border-radius: 50%; background: var(--bg-alt); border: 2px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 26px; transition: all var(--transition); overflow: hidden; }
+        .category-circle img { width: 36px; height: 36px; object-fit: contain; border-radius: 50%; }
+        .category-name { font-size: 11px; font-weight: 600; text-align: center; line-height: 1.3; }
+        @media (min-width: 861px) { .categories-scroll { justify-content: center; flex-wrap: wrap; overflow-x: visible; } }
+
+        /* کارت‌های تست */
+        .test-cards { display: flex; flex-direction: column; gap: 12px; }
+        .test-card-h { display: flex; gap: 14px; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; cursor: pointer; text-decoration: none; color: var(--text); transition: all var(--transition); align-items: center; }
+        .test-card-h:hover { border-color: var(--green); box-shadow: var(--shadow); transform: translateY(-2px); }
+        .test-card-h .tch-img { width: 80px; height: 80px; border-radius: var(--radius-sm); object-fit: cover; flex-shrink: 0; background: var(--bg-alt); display: flex; align-items: center; justify-content: center; font-size: 32px; overflow: hidden; }
+        .test-card-h .tch-info { flex: 1; min-width: 0; }
+        .test-card-h .tch-info h4 { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+        .test-card-h .tch-meta { font-size: 11px; color: var(--text-light); display: flex; gap: 10px; flex-wrap: wrap; }
+        .test-card-h .tch-arrow { color: var(--text-light); font-size: 18px; flex-shrink: 0; transition: var(--transition); }
+        .test-card-h:hover .tch-arrow { transform: translateX(-4px); color: var(--green-dark); }
+        .test-card-h .tch-price { font-size: 12px; font-weight: 700; color: var(--green-dark); }
+        @media (min-width: 861px) { .test-cards { display: grid; grid-template-columns: repeat(2,1fr); gap: 14px; } }
+        @media (min-width: 1100px) { .test-cards { grid-template-columns: repeat(3,1fr); } }
+
+        /* کارت‌های کتاب */
+        .book-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 12px; }
+        .book-card { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; cursor: pointer; text-decoration: none; color: var(--text); transition: all var(--transition); display: flex; flex-direction: column; }
+        .book-card:hover { border-color: var(--green); box-shadow: var(--shadow-lg); transform: translateY(-3px); }
+        .book-card .bc-img { width: 100%; height: 180px; object-fit: cover; background: var(--bg-alt); display: flex; align-items: center; justify-content: center; font-size: 48px; }
+        .book-card .bc-body { padding: 14px; flex: 1; display: flex; flex-direction: column; }
+        .book-card .bc-body h4 { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+        .book-card .bc-body .bc-desc { font-size: 11px; color: var(--text-secondary); flex: 1; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        .book-card .bc-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; }
+        .book-card .bc-price { font-size: 15px; font-weight: 800; color: var(--green-dark); }
+        .book-card .bc-btn { padding: 7px 16px; border-radius: var(--radius-full); background: var(--green-dark); color: white; font-size: 11px; font-weight: 600; border: none; cursor: pointer; font-family: var(--font); text-decoration: none; display: inline-block; }
+        @media (min-width: 600px) { .book-grid { grid-template-columns: repeat(3,1fr); } }
+        @media (min-width: 900px) { .book-grid { grid-template-columns: repeat(4,1fr); } }
+        @media (min-width: 1100px) { .book-grid { grid-template-columns: repeat(5,1fr); } }
+
+        /* ==================== صفحه جزئیات ==================== */
+        .detail-container { max-width: 900px; margin: 0 auto; }
+        .detail-hero { display: flex; gap: 24px; flex-wrap: wrap; align-items: flex-start; margin-bottom: 30px; }
+        .detail-image-col { flex-shrink: 0; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+        .detail-main-image { width: 260px; border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); }
+        @media (max-width: 600px) { .detail-main-image { width: 100%; max-height: 220px; object-fit: cover; } }
+        .detail-info { flex: 1; min-width: 250px; }
+        .detail-info h1 { font-size: clamp(22px,3vw,30px); font-weight: 900; margin-bottom: 6px; }
+        .detail-category-badge { display: inline-block; padding: 4px 12px; border-radius: var(--radius-full); background: var(--green-glass); color: var(--green-dark); font-size: 12px; font-weight: 600; margin-bottom: 10px; }
+        .detail-short-desc { color: var(--text-secondary); font-size: 13px; line-height: 1.8; margin-bottom: 16px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        .detail-meta-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-bottom: 16px; }
+        @media (max-width: 400px) { .detail-meta-grid { grid-template-columns: repeat(2,1fr); } }
+        .detail-meta-item { background: var(--bg-alt); border-radius: var(--radius); padding: 12px 8px; text-align: center; border: 1px solid var(--border-light); }
+        .detail-meta-icon { font-size: 20px; margin-bottom: 2px; }
+        .detail-meta-value { font-weight: 700; font-size: 14px; }
+        .detail-meta-label { font-size: 10px; color: var(--text-light); }
+        .detail-tabs { display: flex; border-bottom: 2px solid var(--border); margin-top: 30px; gap: 4px; overflow-x: auto; }
+        .detail-tab { padding: 12px 20px; border: none; background: transparent; font-family: var(--font); font-size: 13px; font-weight: 600; color: var(--text-light); cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -2px; white-space: nowrap; transition: all var(--transition); }
+        .detail-tab.active { color: var(--green-dark); border-bottom-color: var(--green-dark); }
+        .detail-tab-content { display: none; padding: 24px 0; animation: fadeIn 0.4s ease; }
+        .detail-tab-content.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .btn-action { display: inline-flex; align-items: center; gap: 8px; padding: 15px 32px; border-radius: var(--radius-full); font-size: 16px; font-weight: 700; border: none; cursor: pointer; font-family: var(--font); transition: all var(--transition); text-decoration: none; }
+        .btn-start { background: var(--green); color: #000; box-shadow: var(--shadow-glow); animation: pulseGlow 2s ease-in-out infinite; }
+        .btn-start:hover { animation: none; transform: scale(1.05); box-shadow: var(--shadow-glow-strong); }
+        .btn-buy { background: var(--green-dark); color: white; }
+        .btn-buy:hover { transform: scale(1.05); box-shadow: var(--shadow-lg); }
+        @keyframes pulseGlow { 0%,100% { box-shadow: 0 0 20px rgba(33,255,206,0.3); } 50% { box-shadow: 0 0 45px rgba(33,255,206,0.6), 0 0 80px rgba(33,255,206,0.2); } }
+        .price-tag { font-size: 20px; font-weight: 900; color: var(--green-dark); }
+        .free-tag { font-size: 14px; font-weight: 700; color: var(--green-dark); background: var(--green-glass); padding: 4px 12px; border-radius: var(--radius-full); }
+
+        /* ==================== صفحه ورود ==================== */
+        .auth-page { max-width: 420px; margin: 40px auto; text-align: center; }
+        .auth-card { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-xl); padding: 40px 28px; box-shadow: var(--shadow-lg); }
+        .auth-card h2 { font-size: 24px; font-weight: 900; margin-bottom: 6px; }
+        .auth-card p { color: var(--text-secondary); font-size: 13px; margin-bottom: 24px; }
+        .auth-input { width: 100%; padding: 14px 18px; border: 2px solid var(--border); border-radius: var(--radius); font-family: var(--font); font-size: 15px; text-align: center; direction: ltr; transition: all var(--transition); margin-bottom: 14px; }
+        .auth-input:focus { outline: none; border-color: var(--green); box-shadow: var(--shadow-glow); }
+        .auth-btn { width: 100%; padding: 14px; border-radius: var(--radius-full); background: var(--green); color: #000; font-size: 16px; font-weight: 700; border: none; cursor: pointer; font-family: var(--font); transition: all var(--transition); }
+        .auth-btn:hover { background: var(--green-dark); color: white; }
+        .auth-divider { display: flex; align-items: center; gap: 12px; margin: 20px 0; color: var(--text-light); font-size: 12px; }
+        .auth-divider::before, .auth-divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+        .auth-social { display: flex; gap: 10px; justify-content: center; }
+        .auth-social-btn { width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid var(--border); background: var(--white); cursor: pointer; font-size: 20px; display: flex; align-items: center; justify-content: center; transition: all var(--transition); }
+        .auth-social-btn:hover { border-color: var(--green); background: var(--green-glass); }
+
+        /* ==================== صفحه مجله ==================== */
+        .magazine-hero { width: 100%; max-height: 400px; object-fit: cover; border-radius: var(--radius-lg); margin-bottom: 20px; }
+
+        /* ==================== نظرات ==================== */
+        .reviews-scroll { display: flex; gap: 14px; overflow-x: auto; -webkit-overflow-scrolling: touch; scroll-snap-type: x mandatory; padding: 8px 0 16px; }
+        .reviews-scroll::-webkit-scrollbar { display: none; }
+        .review-card { min-width: 280px; flex-shrink: 0; scroll-snap-align: start; background: var(--white); border: 1px solid var(--border-light); border-radius: var(--radius); padding: 20px; transition: all var(--transition); }
+        .review-card:hover { border-color: var(--green); box-shadow: var(--shadow); }
+        .review-stars { color: #F0C040; font-size: 14px; margin-bottom: 8px; }
+        .review-text { font-size: 13px; color: var(--text-secondary); line-height: 1.8; }
+        .review-author { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
+        .review-avatar { width: 32px; height: 32px; border-radius: 50%; background: var(--green-glass); display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--green-dark); font-size: 13px; }
+        .review-name { font-size: 12px; font-weight: 600; }
+        @media (min-width: 861px) { .reviews-scroll { display: grid; grid-template-columns: repeat(3,1fr); overflow-x: visible; scroll-snap-type: none; } .review-card { min-width: auto; } }
+
+        /* ==================== صفحه تست ==================== */
+        .progress-bar { height: 4px; background: var(--border); border-radius: 2px; margin-bottom: 24px; overflow: hidden; }
+        .progress-fill { height: 100%; background: var(--green); border-radius: 2px; transition: width 0.5s ease; }
+        .question-box { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; margin-bottom: 12px; }
+        .question-box h3 { font-size: 17px; font-weight: 600; margin-bottom: 18px; line-height: 1.7; }
+        .question-box img { width: 100%; max-height: 200px; object-fit: contain; border-radius: var(--radius-sm); margin-bottom: 14px; }
+        .options-list { display: flex; flex-direction: column; gap: 8px; }
+        .option-item { padding: 14px 18px; background: var(--bg-alt); border: 1.5px solid var(--border); border-radius: var(--radius); cursor: pointer; font-size: 14px; text-align: center; transition: all var(--transition); }
+        .option-item:hover { background: var(--green-glass); border-color: var(--green); }
+        .option-item.selected { background: rgba(33,255,206,0.1); border-color: var(--green-dark); font-weight: 600; }
+        .test-nav { display: flex; gap: 10px; margin-top: 16px; }
+        .btn { padding: 14px 28px; border-radius: var(--radius-full); border: none; font-family: var(--font); font-size: 14px; font-weight: 600; cursor: pointer; transition: all var(--transition); text-align: center; text-decoration: none; display: inline-block; }
+        .btn:active { transform: scale(0.96); }
+        .btn-primary { background: var(--text); color: white; flex: 1; }
+        .btn-primary:disabled { opacity: 0.35; pointer-events: none; }
+        .btn-secondary { background: var(--bg-alt); color: var(--text); border: 1.5px solid var(--border); }
+        .btn-outline { background: transparent; border: 1.5px solid var(--text); color: var(--text); }
+        .btn-full { width: 100%; }
+        .result-container { text-align: center; padding: 20px 0; }
+        .result-icon { font-size: 64px; }
+        .result-badge { display: inline-block; padding: 8px 22px; border-radius: var(--radius-full); color: white; font-weight: 700; font-size: 15px; margin: 10px 0; }
+        .result-score { font-size: 56px; font-weight: 900; }
+        .result-summary { color: var(--text-secondary); font-size: 14px; margin: 8px 0 20px; }
+        .analysis-card { background: var(--bg-alt); border: 1px solid var(--border-light); border-radius: var(--radius); padding: 16px; margin: 8px 0; text-align: right; }
+        .analysis-card h5 { font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+        .analysis-card p, .analysis-card li { font-size: 12px; color: var(--text-secondary); }
+        .analysis-card ul { padding-right: 16px; }
+        .warning-card { background: #FFFCF0; border: 1px solid #F0D060; border-radius: var(--radius); padding: 14px; margin: 8px 0; font-size: 12px; }
+
+        /* ==================== فوتر ==================== */
+        .footer { background: var(--green-deep); color: rgba(255,255,255,255); padding: 50px 20px 20px; flex-shrink: 0; margin-top: auto; }
+        .footer-grid { max-width: 1300px; margin: 0 auto; display: grid; grid-template-columns: repeat(4,1fr); gap: 24px; }
+        .footer-col h4 { color: white; font-size: 14px; font-weight: 700; margin-bottom: 12px; }
+        .footer-col a { display: block; color: rgba(255,255,255,255); text-decoration: none; font-size: 12px; margin: 6px 0; transition: all var(--transition); }
+        .footer-col a:hover { color: var(--green); }
+        .footer-bottom { text-align: center; padding-top: 24px; margin-top: 24px; border-top: 1px solid rgba(255,255,255,0.08); font-size: 11px; max-width: 1300px; margin-left: auto; margin-right: auto; }
+        .mobile-footer { display: none; }
+        @media (max-width: 860px) {
+            .footer { display: none; }
+            .mobile-footer { display: block; text-align: center; padding: 20px; background: var(--green-deep); color: rgba(255,255,255,100); font-size: 11px; flex-shrink: 0; }
+            .mobile-footer a { color: rgba(255,255,255,100); text-decoration: none; }
+        }
+
+        /* نویگیشن پایین */
+        .bottom-nav { display: none; position: fixed; bottom: 0; left: 0; right: 0; background: var(--white-glass); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-top: 1px solid var(--border); z-index: 100; padding: 6px 10px; padding-bottom: calc(6px + var(--safe-bottom)); }
+        .bottom-nav-inner { display: flex; justify-content: space-around; }
+        .bottom-nav-item { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 10px; border: none; background: transparent; font-family: var(--font); font-size: 10px; color: var(--text-light); cursor: pointer; border-radius: var(--radius-sm); transition: all var(--transition); text-decoration: none; }
+        .bottom-nav-item .bni { font-size: 22px; }
+        .bottom-nav-item.active { color: var(--green-dark); }
+        @media (max-width: 860px) { .bottom-nav { display: block; } body { padding-bottom: calc(70px + var(--safe-bottom)); } }
+
+        .page { display: none; }
+        .page.active { display: block; animation: fadeIn 0.4s ease; }
+    </style>
+</head>
+<body>
+    <header class="header" id="header"><div class="header-inner"><button class="hamburger" id="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></button><a href="#home" class="logo-area" id="logoArea"><span class="logo-icon" id="logoIconDisplay">🌿</span><span class="logo-text">باغ آرامش</span><span class="logo-dot"></span></a><nav class="desktop-nav" id="desktopNav"></nav><div class="header-actions"><button class="btn-login" onclick="location.hash='#login'">👤 ورود</button></div></div></header>
+    <nav class="mobile-menu" id="mobileMenu"></nav>
+    <section class="hero-slider" id="heroSlider"><div class="hero-slide active" style="background:linear-gradient(135deg,#0A1628,#0E2A3A,#0E8C6A,#21FFCE);"><div class="hero-slide-overlay"></div><div class="hero-slide-content"><h1>🌿 خودت را عمیق‌تر بشناس</h1><p>تست‌های روانشناسی معتبر برای کشف لایه‌های پنهان شخصیت شما</p></div></div><div class="hero-dots" id="heroDots"></div><div class="hero-arrows"><button class="hero-arrow" onclick="prevSlide()">‹</button><button class="hero-arrow" onclick="nextSlide()">›</button></div></section>
+    <div class="main-content" id="mainContent">
+        <div id="page-home" class="page active">
+            <section class="section"><div class="section-header"><span class="section-label">دسته‌بندی</span><h2 class="section-title">📂 تست‌ها را بر اساس نیازت پیدا کن</h2></div><div class="categories-scroll" id="testCategories"></div></section>
+            <section class="section" style="background:var(--bg-alt);max-width:100%;padding-left:0;padding-right:0;"><div style="max-width:1300px;margin:0 auto;padding:0 20px;"><div class="section-header"><span class="section-label">جدیدترین</span><h2 class="section-title">🆕 آخرین تست‌های روانشناسی</h2></div><div class="test-cards" id="latestTests"></div></div></section>
+            <section class="section"><div class="section-header"><span class="section-label">کتاب‌خانه</span><h2 class="section-title">📚 کتاب‌های پیشنهادی</h2></div><div class="book-grid" id="latestBooks"></div></section>
+            <section class="section" style="background:var(--bg-alt);max-width:100%;padding-left:0;padding-right:0;"><div style="max-width:1300px;margin:0 auto;padding:0 20px;"><div class="section-header"><span class="section-label">نظرات</span><h2 class="section-title">⭐ کاربران درباره ما</h2></div><div class="reviews-scroll" id="reviewsList"></div></div></section>
+        </div>
+        <div id="page-tests" class="page"><section class="section"><h2 class="section-title">همه تست‌ها</h2><div class="test-cards" id="allTests"></div></section></div>
+        <div id="page-books" class="page"><section class="section"><h2 class="section-title">همه کتاب‌ها</h2><div class="book-grid" id="allBooks"></div></section></div>
+        <div id="page-magazines" class="page"><section class="section"><h2 class="section-title">همه مجلات</h2><div class="book-grid" id="allMagazines"></div></section></div>
+        <div id="page-category" class="page"><section class="section"><a href="javascript:void(0)" class="btn btn-outline" onclick="history.back()" style="margin-bottom:20px;">← بازگشت</a><h2 class="section-title" id="catTitle"></h2><div class="test-cards" id="catItems"></div></section></div>
+        <div id="page-test-detail" class="page"><section class="section"><a href="javascript:void(0)" class="btn btn-outline" onclick="history.back()" style="margin-bottom:20px;">← بازگشت</a><div class="detail-container" id="testDetailContent"></div></section></div>
+        <div id="page-book-detail" class="page"><section class="section"><a href="javascript:void(0)" class="btn btn-outline" onclick="history.back()" style="margin-bottom:20px;">← بازگشت</a><div class="detail-container" id="bookDetailContent"></div></section></div>
+        <div id="page-magazine-detail" class="page"><section class="section"><a href="javascript:void(0)" class="btn btn-outline" onclick="history.back()" style="margin-bottom:20px;">← بازگشت</a><div id="magazineDetailContent"></div></section></div>
+        <div id="page-login" class="page"><section class="section"><div id="loginContent"></div></section></div>
+        <div id="page-test-run" class="page"><section class="section"><a href="javascript:void(0)" class="btn btn-outline" onclick="history.back()" style="margin-bottom:20px;">← بازگشت</a><div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div><div id="questionArea"></div><div class="test-nav"><button class="btn btn-secondary" id="btnPrev" style="display:none;">→ قبلی</button><button class="btn btn-primary" id="btnNext">بعدی ←</button></div><button class="btn btn-full" id="btnSubmit" style="display:none;margin-top:10px;background:var(--green);color:#000;font-weight:700;">📊 مشاهده نتیجه</button><div id="resultArea"></div></section></div>
+    </div>
+    <footer class="footer"><div class="footer-grid" id="footerLinks"></div><div class="footer-bottom">© ۱۴۰۴ باغ آرامش — تمام حقوق محفوظ است | طراحی با 🌿</div></footer>
+    <footer class="mobile-footer" id="mobileFooter">© ۱۴۰۴ باغ آرامش | <a href="#about">درباره ما</a></footer>
+    <nav class="bottom-nav"><div class="bottom-nav-inner"><a href="#home" class="bottom-nav-item active"><span class="bni">🏠</span>خانه</a><a href="#tests" class="bottom-nav-item"><span class="bni">📋</span>تست‌ها</a><a href="#books" class="bottom-nav-item"><span class="bni">📚</span>کتاب‌ها</a><a href="#magazines" class="bottom-nav-item"><span class="bni">📰</span>مجله</a></div></nav>
+
+<script>
+const DB_KEY = 'psych_tests_db';
+const DEFAULT_DB = {
+    tests: [], books: [], magazines: [], reviews: [],
+    categories: { tests: [], books: [], magazines: [] },
+    footer_links: [{ title: 'دسترسی', links: [{ text: 'خانه', url: '#home' }, { text: 'تست‌ها', url: '#tests' }] }, { title: 'ارتباط', links: [{ text: 'تماس', url: '#contact' }] }],
+    header_links: [{ text: 'خانه', url: '#home' }, { text: 'تست‌ها', url: '#tests' }, { text: 'کتاب‌ها', url: '#books' }, { text: 'مجله', url: '#magazines' }, { text: 'تماس', url: '#contact' }],
+    display_counts: { tests: 5, books: 4, magazines: 4 },
+    hero_slides: [{ bg: 'linear-gradient(135deg, #0A1628, #0E2A3A, #0E8C6A, #21FFCE)', title: 'خودت را عمیق‌تر بشناس', desc: 'تست‌های روانشناسی معتبر' }],
+    site_logo: '🌿', about_text: 'درباره ما'
+};
+function getDB() { try { return JSON.parse(localStorage.getItem(DB_KEY) || '{}') } catch (e) { return {} } }
+function mergeDefaults(db) { const def = JSON.parse(JSON.stringify(DEFAULT_DB)); return Object.assign(def, db) }
+let DB = mergeDefaults(getDB());
+function saveDB() { localStorage.setItem(DB_KEY, JSON.stringify(DB)) }
+
+function toggleMenu() { document.getElementById('hamburger').classList.toggle('open'); document.getElementById('mobileMenu').classList.toggle('open'); }
+
+// ==================== اسلایدر ====================
+let cs = 0, st;
+function initSlider() {
+    const slides = DB.hero_slides || DEFAULT_DB.hero_slides;
+    const slider = document.getElementById('heroSlider'), dots = document.getElementById('heroDots');
+    slider.querySelectorAll('.hero-slide').forEach((s, i) => { if (i > 0) s.remove(); }); dots.innerHTML = '';
+    slides.forEach((s, i) => {
+        if (i === 0) {
+            const f = slider.querySelector('.hero-slide');
+            if (f) { f.style.background = s.bg && s.bg.startsWith('data:') ? `url(${s.bg}) center/cover` : (s.bg || 'linear-gradient(135deg, #0A1628, #0E8C6A, #21FFCE)'); const c = f.querySelector('.hero-slide-content'); if (c) { c.querySelector('h1').textContent = s.title || ''; c.querySelector('p').textContent = s.desc || ''; } }
+        } else {
+            const d = document.createElement('div'); d.className = 'hero-slide'; d.style.background = s.bg && s.bg.startsWith('data:') ? `url(${s.bg}) center/cover` : (s.bg || 'linear-gradient(135deg, #0A1628, #0E8C6A, #21FFCE)');
+            d.innerHTML = `<div class="hero-slide-overlay"></div><div class="hero-slide-content"><h1>${s.title||''}</h1><p>${s.desc||''}</p></div>`; slider.insertBefore(d, dots);
+        }
+        const dot = document.createElement('button'); dot.className = 'hero-dot' + (i === 0 ? ' active' : ''); dot.onclick = () => goSlide(i); dots.appendChild(dot);
+    });
+    cs = 0; startAS();
+}
+function goSlide(i) { const sl = document.querySelectorAll('.hero-slide'), dt = document.querySelectorAll('.hero-dot'); if (!sl.length) return; sl.forEach(s => s.classList.remove('active')); dt.forEach(d => d.classList.remove('active')); sl[i].classList.add('active'); dt[i].classList.add('active'); cs = i; resetAS(); }
+function nextSlide() { const sl = document.querySelectorAll('.hero-slide'); if (!sl.length) return; goSlide((cs + 1) % sl.length); }
+function prevSlide() { const sl = document.querySelectorAll('.hero-slide'); if (!sl.length) return; goSlide((cs - 1 + sl.length) % sl.length); }
+function startAS() { st = setInterval(nextSlide, 4000); }
+function resetAS() { clearInterval(st); startAS(); }
+window.addEventListener('scroll', () => document.getElementById('header').classList.toggle('scrolled', window.scrollY > 10));
+
+// ==================== Router ====================
+function route() {
+    const hash = location.hash.replace('#', '') || 'home';
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.desktop-nav a, .bottom-nav-item').forEach(a => a.classList.remove('active'));
+    const hs = document.getElementById('heroSlider'); 
+    hs.style.display = (['home',''].includes(hash)) ? '' : 'none';
+    
+    if (hash === 'home') { 
+        document.getElementById('page-home').classList.add('active'); 
+        navOn('#home'); 
+        renderAll(); 
+    }
+    else if (hash === 'tests') { 
+        document.getElementById('page-tests').classList.add('active'); 
+        navOn('#tests'); 
+        renderTestCards('allTests', DB.tests); 
+    }
+    else if (hash === 'books') { 
+        document.getElementById('page-books').classList.add('active'); 
+        navOn('#books'); 
+        renderBookCards('allBooks', DB.books); 
+    }
+    else if (hash === 'magazines') { 
+        document.getElementById('page-magazines').classList.add('active'); 
+        navOn('#magazines'); 
+        renderMagazineCards('allMagazines', DB.magazines); 
+    }
+    else if (hash === 'login') { 
+        document.getElementById('page-login').classList.add('active'); 
+        renderLoginPage(); 
+    }
+    else if (hash.startsWith('category-')) { 
+        document.getElementById('page-category').classList.add('active'); 
+        const p = hash.split('-'); p.shift(); 
+        const type = p[0]; p.shift(); 
+        const cat = p.join('-'); 
+        const items = type === 'test' ? DB.tests : type === 'book' ? DB.books : DB.magazines; 
+        const f = cat === 'all' ? items : items.filter(i => i.category === cat); 
+        document.getElementById('catTitle').textContent = cat === 'all' ? 'همه' : cat; 
+        if (type === 'magazine') {
+            renderMagazineCards('catItems', f);
+        } else {
+            renderTestCards('catItems', f);
+        }
+    }
+    else if (hash.startsWith('detail-test-')) { 
+        document.getElementById('page-test-detail').classList.add('active'); 
+        showTestDetail(hash.replace('detail-test-', '')); 
+    }
+    else if (hash.startsWith('detail-book-')) { 
+        document.getElementById('page-book-detail').classList.add('active'); 
+        showBookDetail(hash.replace('detail-book-', '')); 
+    }
+    else if (hash.startsWith('detail-mag-')) { 
+        document.getElementById('page-magazine-detail').classList.add('active'); 
+        showMagazineDetail(hash.replace('detail-mag-', '')); 
+    }
+    else if (hash.startsWith('run-test-')) { 
+        document.getElementById('page-test-run').classList.add('active'); 
+        startTestRun(hash.replace('run-test-', '')); 
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function navOn(sel) { document.querySelector(`.desktop-nav a[href="${sel}"]`)?.classList.add('active'); document.querySelector(`.bottom-nav-item[href="${sel}"]`)?.classList.add('active'); }
+window.addEventListener('hashchange', route);
+window.addEventListener('load', () => { initSlider(); renderHeaderNav(); renderMobileNav(); applyLogo(); applyMobileFooter(); route(); });
+
+function renderHeaderNav() { document.getElementById('desktopNav').innerHTML = (DB.header_links||[]).map(l => `<a href="${l.url}">${l.text}</a>`).join(''); }
+function renderMobileNav() { document.getElementById('mobileMenu').innerHTML = (DB.header_links||[]).map(l => `<a href="${l.url}" onclick="toggleMenu()">${l.text}</a>`).join(''); }
+function applyLogo() { const l = DB.site_logo || '🌿'; const d = document.getElementById('logoIconDisplay'); if (l.startsWith('data:image')) { d.innerHTML = `<img src="${l}" style="width:32px;height:32px;object-fit:contain">`; } else { d.textContent = l; } }
+function applyMobileFooter() { document.getElementById('mobileFooter').innerHTML = `© ۱۴۰۴ باغ آرامش | <a href="#about">${DB.about_text||'درباره ما'}</a>`; }
+
+function getCatIconHTML(name) { for (const t of ['tests','books','magazines']) { const c = DB.categories[t]||[]; for (const x of c) { if ((x.name||x)===name && x.icon) { if (x.icon.startsWith('data:image')) return `<img src="${x.icon}" style="width:36px;height:36px;object-fit:contain;border-radius:50%">`; return x.icon; } } } const m={'هوش و حافظه':'🧠','شخصیت‌شناسی':'🎭','بالینی':'🏥','عشق':'💞','روابط':'👥','خانواده':'👨‍👩‍👧‍👦','سبک زندگی':'🌱','تحصیلی':'📚','کودک':'👶','ورزشی':'⚽','معنویت':'🕊️','روانشناسی':'📖','توسعه فردی':'🚀','خودشناسی':'🪞','سلامت روان':'💚'}; return m[name]||'📌'; }
+function renderMagazineCards(cid, items) {
+    const c = document.getElementById(cid); 
+    if (!c) return;
+    c.innerHTML = items.length ? items.map(m => `
+        <a href="#detail-mag-${m.id}" class="book-card">
+            <div class="bc-img">${m.image ? `<img src="${m.image}" style="width:100%;height:100%;object-fit:cover">` : '📰'}</div>
+            <div class="bc-body">
+                <h4>${m.title}</h4>
+                <p class="bc-desc">${m.content || ''}</p>
+                <div class="bc-footer">
+                    <span style="font-size:11px;color:var(--text-light)">${m.category||''}</span>
+                    <span style="font-size:11px;color:var(--green-dark)">مشاهده ←</span>
+                </div>
+            </div>
+        </a>
+    `).join('') : '<p style="text-align:center;color:var(--text-light)">مجله‌ای یافت نشد</p>';
+}
+function renderAll() {
+    document.getElementById('testCategories').innerHTML = (DB.categories.tests||[]).map(c => `<a href="#category-test-${c.name||c}" class="category-item"><div class="category-circle">${getCatIconHTML(c.name||c)}</div><span class="category-name">${c.name||c}</span></a>`).join('');
+    renderTestCards('latestTests', DB.tests.slice(-(DB.display_counts?.tests||5)).reverse());
+    renderBookCards('latestBooks', DB.books.slice(-(DB.display_counts?.books||4)).reverse());
+    document.getElementById('reviewsList').innerHTML = (DB.reviews||[]).length ? DB.reviews.map(r => `<div class="review-card"><div class="review-stars">${'⭐'.repeat(r.stars||5)}</div><p class="review-text">${r.text}</p><div class="review-author"><div class="review-avatar">${(r.name||'?')[0]}</div><span class="review-name">${r.name}</span></div></div>`).join('') : '<p style="text-align:center;color:var(--text-light)">هنوز نظری ثبت نشده</p>';
+    document.getElementById('footerLinks').innerHTML = (DB.footer_links||[]).map(c => `<div class="footer-col"><h4>${c.title}</h4>${c.links.map(l=>`<a href="${l.url}">${l.text}</a>`).join('')}</div>`).join('');
+}
+function renderTestCards(cid, items) { const c = document.getElementById(cid); if(!c)return; c.innerHTML = items.length ? items.map(t => `<a href="#detail-test-${t.id}" class="test-card-h"><div class="tch-img">${t.image?`<img src="${t.image}" style="width:100%;height:100%;object-fit:cover">`:'📋'}</div><div class="tch-info"><h4>${t.name||t.title}</h4><div class="tch-meta"><span>${t.questionCount||'?'} سوال</span>${t.price>0?`<span class="tch-price">${t.price} تومان</span>`:'<span style="color:var(--green-dark);font-weight:600">رایگان</span>'}</div></div><span class="tch-arrow">←</span></a>`).join('') : '<p style="text-align:center;color:var(--text-light)">موردی یافت نشد</p>'; }
+function renderBookCards(cid, items) { const c = document.getElementById(cid); if(!c)return; c.innerHTML = items.length ? items.map(b => `<a href="#detail-book-${b.id}" class="book-card"><div class="bc-img">${b.image?`<img src="${b.image}" style="width:100%;height:100%;object-fit:cover">`:'📖'}</div><div class="bc-body"><h4>${b.title}</h4><p class="bc-desc">${b.description||''}</p><div class="bc-footer"><span class="bc-price">${b.price?b.price+' تومان':'رایگان'}</span><span class="bc-btn">📥 دانلود</span></div></div></a>`).join('') : '<p style="text-align:center;color:var(--text-light)">موردی یافت نشد</p>'; }
+
+// ==================== صفحه ورود ====================
+function renderLoginPage() {
+    document.getElementById('loginContent').innerHTML = `
+        <div class="auth-page"><div class="auth-card"><h2>🌿 ورود به باغ آرامش</h2><p>شماره موبایل خود را وارد کنید</p>
+        <input type="tel" class="auth-input" placeholder="۰۹۱۲۳۴۵۶۷۸۹" value=""><button class="auth-btn">📱 دریافت کد تأیید</button>
+        <div class="auth-divider">یا</div><div class="auth-social"><button class="auth-social-btn">🐦</button><button class="auth-social-btn">📧</button><button class="auth-social-btn">🔗</button></div></div></div>`;
+}
+
+// ==================== جزئیات تست ====================
+function showTestDetail(id) {
+    const t = DB.tests.find(x => x.id === id); if (!t) return;
+    const reviews = DB.reviews || [];
+    const isFree = !t.price || t.price == 0;
+    document.getElementById('testDetailContent').innerHTML = `
+        <div class="detail-hero">
+            <div class="detail-image-col">
+                <img src="${t.image||'data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22260%22 height=%22260%22><rect fill=%22%23e8e8e8%22 width=%22260%22 height=%22260%22/><text x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dy=%22.3em%22 fill=%22%23999%22 font-size=%2236%22>📋</text></svg>'}" class="detail-main-image" alt="${t.name}">
+                ${isFree ? `<span class="free-tag">🆓 رایگان</span>` : `<span class="price-tag">💰 ${t.price} تومان</span>`}
+                ${isFree ? `<a href="#run-test-${t.id}" class="btn-action btn-start">🚀 شروع تست</a>` : `<a href="#buy-test-${t.id}" class="btn-action btn-buy">🛒 خرید تست</a>`}
+            </div>
+            <div class="detail-info">
+                <span class="detail-category-badge">${t.category||''}</span>
+                <h1>${t.name}</h1>
+                <p class="detail-short-desc">${t.description||'برای شروع آماده‌اید؟'}</p>
+                <div class="detail-meta-grid">
+                    <div class="detail-meta-item"><div class="detail-meta-icon">❓</div><div class="detail-meta-value">${t.questionCount||'?'}</div><div class="detail-meta-label">تعداد سوالات</div></div>
+                    <div class="detail-meta-item"><div class="detail-meta-icon">⏱️</div><div class="detail-meta-value">${t.duration||'نامشخص'}</div><div class="detail-meta-label">زمان تقریبی</div></div>
+                    <div class="detail-meta-item"><div class="detail-meta-icon">🎯</div><div class="detail-meta-value">${t.ageRange||'همه'}</div><div class="detail-meta-label">رده سنی</div></div>
+                    <div class="detail-meta-item"><div class="detail-meta-icon">👥</div><div class="detail-meta-value">${t.doneCount||0}</div><div class="detail-meta-label">انجام شده</div></div>
+                    <div class="detail-meta-item"><div class="detail-meta-icon">💬</div><div class="detail-meta-value">${reviews.length}</div><div class="detail-meta-label">نظرات</div></div>
+                    <div class="detail-meta-item"><div class="detail-meta-icon">⭐</div><div class="detail-meta-value">${t.rating||'۴.۵'}</div><div class="detail-meta-label">امتیاز</div></div>
+                </div>
+            </div>
+        </div>
+        <div class="detail-tabs"><button class="detail-tab active" onclick="switchDTab('desc',this)">توضیحات</button><button class="detail-tab" onclick="switchDTab('validity',this)">اعتبار</button><button class="detail-tab" onclick="switchDTab('reviews',this)">نظرات (${reviews.length})</button></div>
+        <div class="detail-tab-content active" id="dt-desc">${t.richContent?.desc||t.description||''}</div>
+        <div class="detail-tab-content" id="dt-validity">${t.richContent?.validity||'این تست بر اساس استانداردهای علمی طراحی شده است.'}</div>
+        <div class="detail-tab-content" id="dt-reviews">${reviews.length?reviews.map(r=>`<div class="review-card"><div class="review-stars">${'⭐'.repeat(r.stars||5)}</div><p class="review-text">${r.text}</p><div class="review-author"><div class="review-avatar">${(r.name||'?')[0]}</div><span class="review-name">${r.name}</span></div></div>`).join(''):'<p>هنوز نظری ثبت نشده</p>'}</div>`;
+}
+function switchDTab(tab, btn) { document.querySelectorAll('.detail-tab').forEach(t => t.classList.remove('active')); document.querySelectorAll('.detail-tab-content').forEach(c => c.classList.remove('active')); btn.classList.add('active'); document.getElementById('dt-' + tab).classList.add('active'); }
+
+// ==================== جزئیات کتاب ====================
+function showBookDetail(id) {
+    const b = DB.books.find(x => x.id === id); if (!b) return;
+    document.getElementById('bookDetailContent').innerHTML = `
+        <div class="detail-hero">
+            <div class="detail-image-col">
+                <img src="${b.image||'data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22260%22 height=%22340%22><rect fill=%22%23e8e8e8%22 width=%22260%22 height=%22340%22/><text x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dy=%22.3em%22 fill=%22%23999%22 font-size=%2236%22>📖</text></svg>'}" class="detail-main-image" alt="${b.title}" style="aspect-ratio:3/4;object-fit:cover;">
+                <span class="price-tag">${b.price?b.price+' تومان':'رایگان'}</span>
+                <a href="${b.link||'#'}" class="btn-action btn-buy">📥 دانلود کتاب</a>
+            </div>
+            <div class="detail-info">
+                <span class="detail-category-badge">${b.category||''}</span>
+                <h1>${b.title}</h1>
+                <p class="detail-short-desc">${b.description||''}</p>
+                <div class="detail-meta-grid">
+                    <div class="detail-meta-item"><div class="detail-meta-icon">📂</div><div class="detail-meta-value">${b.category||'-'}</div><div class="detail-meta-label">دسته‌بندی</div></div>
+                    <div class="detail-meta-item"><div class="detail-meta-icon">📅</div><div class="detail-meta-value">${b.createdAt?new Date(b.createdAt).toLocaleDateString('fa-IR'):'-'}</div><div class="detail-meta-label">تاریخ انتشار</div></div>
+                </div>
+            </div>
+        </div>
+        <div class="detail-tabs"><button class="detail-tab active" onclick="switchDTab2('desc',this)">توضیحات</button><button class="detail-tab" onclick="switchDTab2('details',this)">جزئیات</button></div>
+        <div class="detail-tab-content active" id="bk-desc"><div style="line-height:2">${b.description||''}</div></div>
+        <div class="detail-tab-content" id="bk-details"><p>نویسنده: ناشناس</p><p>تعداد صفحات: نامشخص</p></div>`;
+}
+function switchDTab2(tab, btn) { document.querySelectorAll('#bookDetailContent .detail-tab').forEach(t => t.classList.remove('active')); document.querySelectorAll('#bookDetailContent .detail-tab-content').forEach(c => c.classList.remove('active')); btn.classList.add('active'); document.getElementById('bk-' + tab).classList.add('active'); }
+
+// ==================== جزئیات مجله ====================
+function showMagazineDetail(id) {
+    const m = DB.magazines.find(x => x.id === id); if (!m) return;
+    document.getElementById('magazineDetailContent').innerHTML = `
+        <img src="${m.image||''}" class="magazine-hero" alt="${m.title}" onerror="this.style.display='none'">
+        <span class="detail-category-badge">${m.category||''}</span>
+        <h1 style="margin:10px 0">${m.title}</h1>
+        <p style="color:var(--text-secondary);margin-bottom:20px">${m.content||''}</p>
+        <div style="line-height:2">${m.richContent||''}</div>`;
+}
+
+// ==================== اجرای تست ====================
+let curTest = null, qi = 0, ans = [];
+function startTestRun(id) { const t = DB.tests.find(x => x.id === id); if (!t) return; curTest = { _id: t.id, questions: t.testJson?.questions || [], results: t.analysisJson?.results || [], meta: t.testJson?.test_metadata || {} }; ans = new Array(curTest.questions.length).fill(null); qi = 0; document.getElementById('resultArea').innerHTML = ''; document.getElementById('progressFill').style.width = '0%'; document.getElementById('btnPrev').style.display = 'none'; document.getElementById('btnNext').style.display = ''; document.getElementById('btnSubmit').style.display = 'none'; renderQ(); }
+function renderQ() { const q = curTest.questions[qi]; document.getElementById('progressFill').style.width = (qi / curTest.questions.length * 100) + '%'; let h = `<div class="question-box"><h3>${qi + 1}. ${q.text}</h3>`; if (q.image) h += `<img src="${q.image}" alt="">`; h += '<div class="options-list">'; if (q.options && q.options.length > 0) { q.options.forEach((o, i) => { h += `<div class="option-item${ans[qi] === i ? ' selected' : ''}" onclick="selOpt(${i})">${o.t || o.text}</div>`; }); } else { h += `<div class="option-item${ans[qi] === 0 ? ' selected' : ''}" onclick="selOpt(0)">بله</div>`; h += `<div class="option-item${ans[qi] === 1 ? ' selected' : ''}" onclick="selOpt(1)">خیر</div>`; } h += '</div></div>'; document.getElementById('questionArea').innerHTML = h; const last = qi === curTest.questions.length - 1; document.getElementById('btnPrev').style.display = qi > 0 ? '' : 'none'; document.getElementById('btnNext').style.display = last ? 'none' : ''; document.getElementById('btnSubmit').style.display = last ? '' : 'none'; document.getElementById('btnNext').disabled = ans[qi] === null; document.getElementById('btnSubmit').disabled = ans[qi] === null; }
+function selOpt(i) { ans[qi] = i; document.getElementById('btnNext').disabled = false; document.getElementById('btnSubmit').disabled = false; document.querySelectorAll('.option-item').forEach((e, j) => e.classList.toggle('selected', j === i)); }
+document.getElementById('btnPrev').onclick = () => { if (qi > 0) { qi--; renderQ(); window.scrollTo({ top: 0 }); } };
+document.getElementById('btnNext').onclick = () => { if (qi < curTest.questions.length - 1) { qi++; renderQ(); window.scrollTo({ top: 0 }); } };
+document.getElementById('btnSubmit').onclick = () => {
+    let total; if (curTest.questions[0]?.dimension && curTest.meta?.scoring_method === 'dimension_based') { const dimS = {}; curTest.questions.forEach((q, i) => { const dim = q.dimension; if (!dimS[dim]) dimS[dim] = 0; if (q.options && q.options.length > 0) { dimS[dim] += (q.options[ans[i]]?.s || q.options[ans[i]]?.score || 0); } else { dimS[dim] += (ans[i] === 0 ? 1 : 0); } }); let tp = 0, c = 0; for (const dim in dimS) { const max = (curTest.results[0]?.dimensions?.[dim]?.max_score) || 2; tp += Math.round((dimS[dim] / max) * 100); c++; } total = c > 0 ? Math.round(tp / c) : 0; } else { total = curTest.questions.reduce((s, q, i) => { if (q.options && q.options.length > 0) return s + (q.options[ans[i]]?.s || q.options[ans[i]]?.score || 0); return s + (ans[i] === 0 ? 1 : 0); }, 0); }
+    let r = curTest.results[0]; for (const x of curTest.results) { if (total >= x.range[0] && total <= x.range[1]) { r = x; break; } }
+    document.getElementById('questionArea').innerHTML = ''; document.getElementById('btnSubmit').style.display = 'none'; document.getElementById('btnNext').style.display = 'none'; document.getElementById('btnPrev').style.display = 'none';
+    let h = `<div class="result-container"><div class="result-icon">${r.icon || '📊'}</div><span class="result-badge" style="background:${r.color || '#0E8C6A'}">${r.title}</span><div class="result-score" style="color:${r.color}">${total}${curTest.meta?.scoring_method==='dimension_based'?'%':''}</div><p class="result-summary">${r.summary||''}</p></div>`;
+    if (r.detailed_analysis) for (const [k, v] of Object.entries(r.detailed_analysis)) { h += `<div class="${k==='warning'?'warning-card':'analysis-card'}"><h5>${v.title||''}</h5>${v.text?`<p>${v.text}</p>`:''}${v.items?`<ul>${v.items.map(i=>`<li>${i}</li>`).join('')}</ul>`:''}</div>`; }
+    h += `<div style="display:flex;gap:8px;justify-content:center;margin-top:20px"><button class="btn btn-primary" onclick="startTestRun('${curTest._id}')">🔄 دوباره</button><a href="#home" class="btn btn-outline">🏠 خانه</a></div>`;
+    document.getElementById('resultArea').innerHTML = h; window.scrollTo({ top: 0 });
+};
+</script>
+</body>
+</html>

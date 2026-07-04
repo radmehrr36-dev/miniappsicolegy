@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پنل مدیریت | باغ آرامش</title>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
+    <style>
+        :root {
+            --font: 'Vazirmatn','Tahoma',sans-serif;
+            --bg: #f5f5f5;
+            --white: #fff;
+            --text: #1a1a1a;
+            --text-secondary: #666;
+            --border: #e0e0e0;
+            --green: #0E8C6A;
+            --green-light: #21FFCE;
+            --red: #d94040;
+            --blue: #1a237e;
+            --radius: 12px;
+            --radius-sm: 8px;
+            --shadow: 0 2px 8px rgba(0,0,0,0.06);
+            --transition: 0.2s ease;
+        }
+        *{box-sizing:border-box;margin:0;padding:0}
+        body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14px;line-height:1.7;padding:20px}
+        .admin-container{max-width:1200px;margin:0 auto}
+        .admin-header{background:var(--blue);color:white;padding:18px 24px;border-radius:var(--radius);margin-bottom:20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+        .admin-header h1{font-size:20px}
+        .admin-header .site-link{color:var(--green-light);text-decoration:none;font-size:13px;background:rgba(255,255,255,0.1);padding:8px 16px;border-radius:20px;transition:var(--transition)}
+        .admin-header .site-link:hover{background:rgba(255,255,255,0.2)}
+        .tabs{display:flex;gap:4px;margin-bottom:20px;flex-wrap:wrap;background:var(--white);padding:6px;border-radius:var(--radius);box-shadow:var(--shadow)}
+        .tab{padding:10px 18px;border:none;background:transparent;border-radius:var(--radius-sm);cursor:pointer;font-family:var(--font);font-size:13px;color:var(--text-secondary);transition:var(--transition);white-space:nowrap}
+        .tab:hover{background:#f0f0f0}
+        .tab.active{background:var(--blue);color:white}
+        .panel{display:none;background:var(--white);padding:24px;border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:20px}
+        .panel.active{display:block;animation:fadeIn 0.3s ease}
+        @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+        .panel h2{font-size:18px;margin-bottom:16px;color:var(--blue);border-bottom:2px solid var(--border);padding-bottom:10px}
+        .panel h3{font-size:15px;margin:16px 0 8px;color:var(--text)}
+        .form-group{margin-bottom:14px}
+        .form-group label{display:block;font-size:12px;font-weight:700;margin-bottom:4px;color:var(--text-secondary)}
+        .form-group input,.form-group textarea,.form-group select{width:100%;padding:10px 14px;border:1.5px solid var(--border);border-radius:var(--radius-sm);font-family:var(--font);font-size:13px;transition:var(--transition);background:var(--white)}
+        .form-group textarea{height:150px;direction:ltr;font-family:monospace;font-size:12px;resize:vertical}
+        .form-group textarea.rtl{direction:rtl;font-family:var(--font);font-size:13px}
+        .form-group input:focus,.form-group textarea:focus,.form-group select:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(33,255,206,0.1)}
+        .form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+        .form-row-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+        @media(max-width:700px){.form-row,.form-row-3{grid-template-columns:1fr}}
+        .btn{padding:10px 20px;border:none;border-radius:var(--radius-sm);cursor:pointer;font-family:var(--font);font-size:13px;font-weight:600;transition:var(--transition);margin:2px;display:inline-flex;align-items:center;gap:6px}
+        .btn-primary{background:var(--blue);color:white}
+        .btn-success{background:var(--green);color:white}
+        .btn-danger{background:var(--red);color:white}
+        .btn-outline{background:transparent;border:1.5px solid var(--border);color:var(--text)}
+        .btn-warning{background:#f5a623;color:white}
+        .btn:hover{opacity:0.88;transform:translateY(-1px)}
+        .btn:active{transform:scale(0.97)}
+        .list-item{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border:1px solid var(--border);border-radius:var(--radius-sm);margin:8px 0;background:#fafafa;flex-wrap:wrap;gap:10px;transition:var(--transition)}
+        .list-item:hover{border-color:var(--green);box-shadow:0 2px 8px rgba(0,0,0,0.04)}
+        .list-item .info{flex:1;min-width:180px}
+        .list-item .info strong{display:block;font-size:14px}
+        .list-item .info span{font-size:11px;color:var(--text-secondary)}
+        .list-item .actions{display:flex;gap:6px;flex-wrap:wrap}
+        .list-item img{width:48px;height:48px;object-fit:cover;border-radius:6px;flex-shrink:0}
+        .image-preview{max-width:220px;max-height:160px;border-radius:var(--radius-sm);margin:8px 0;border:2px dashed var(--border);display:block;object-fit:contain}
+        .image-preview[src=""]{display:none}
+        .empty-state{text-align:center;padding:40px;color:#999;font-size:14px}
+        .badge{display:inline-flex;align-items:center;gap:4px;padding:4px 12px;border-radius:14px;font-size:11px;background:#e8eaf6;color:var(--blue);margin:3px;cursor:pointer;transition:var(--transition)}
+        .badge:hover{background:#d1d5f0}
+        .badge .remove{margin-right:4px;cursor:pointer;color:var(--red);font-weight:bold;font-size:14px}
+        .badge img{width:18px;height:18px;object-fit:contain;border-radius:3px}
+        .cat-icon-btn{font-size:16px;cursor:pointer;padding:3px 6px;border-radius:4px;background:transparent;border:none;transition:var(--transition)}
+        .cat-icon-btn:hover{background:rgba(0,0,0,0.06)}
+        .question-editor{border:1px solid var(--border);padding:14px;margin:10px 0;border-radius:var(--radius-sm);background:#fafafa}
+        .question-editor .qe-header{font-weight:600;margin-bottom:8px;font-size:13px}
+        .question-editor .img-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px}
+        .question-editor .img-row img{max-width:100px;max-height:80px;border-radius:6px;border:1px solid var(--border)}
+        .content-block{border:1px solid var(--border);padding:10px 12px;margin:8px 0;border-radius:var(--radius-sm);background:#fff;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+        .content-block select{width:90px;padding:6px;border-radius:4px;border:1px solid var(--border);font-family:var(--font);font-size:12px}
+        .content-block input[type="file"]{flex:1;min-width:140px;font-size:11px}
+        .content-block input[type="text"]{flex:1;min-width:140px;padding:8px;border:1px solid var(--border);border-radius:4px;font-family:var(--font);font-size:12px}
+        .content-block img{max-width:70px;max-height:50px;border-radius:4px;border:1px solid var(--border)}
+        .content-block .btn-danger{padding:4px 10px;font-size:11px}
+        .slide-editor{border:1px solid var(--border);padding:16px;margin:10px 0;border-radius:var(--radius-sm);background:#fafafa;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+        .slide-editor img{width:140px;height:80px;object-fit:cover;border-radius:8px;border:1px solid var(--border)}
+        .slide-editor .slide-info{flex:1;min-width:200px}
+        .slide-editor .slide-info input{margin-bottom:6px}
+        .footer-link-row{display:flex;gap:8px;margin:6px 0;align-items:center;flex-wrap:wrap}
+        .footer-link-row input{flex:1;min-width:120px;padding:8px 12px;border:1px solid var(--border);border-radius:var(--radius-sm);font-family:var(--font);font-size:12px}
+        .footer-col-editor{border:1px solid var(--border);padding:16px;margin:12px 0;border-radius:var(--radius-sm);background:#fafafa}
+        .footer-col-editor h4{margin-bottom:10px;display:flex;align-items:center;gap:8px}
+        .header-link-editor{display:flex;gap:8px;margin:8px 0;align-items:center;flex-wrap:wrap}
+        .header-link-editor input{flex:1;min-width:120px;padding:8px 12px;border:1px solid var(--border);border-radius:var(--radius-sm);font-family:var(--font);font-size:12px}
+        .message{padding:10px 14px;border-radius:var(--radius-sm);margin:8px 0;font-size:12px;display:none;text-align:center}
+        .message.success{background:#e8f5e9;color:#2e7d32;display:block}
+        .message.error{background:#ffebee;color:#c62828;display:block}
+        .price-indicator{display:inline-block;padding:3px 10px;border-radius:12px;font-size:11px;font-weight:700}
+        .price-free{background:rgba(33,255,206,0.15);color:var(--green)}
+        .price-paid{background:#fff3e0;color:#e65100}
+    </style>
+</head>
+<body>
+<div class="admin-container">
+
+    <div class="admin-header">
+        <h1>🛠️ پنل مدیریت باغ آرامش</h1>
+        <a href="index.html" class="site-link" target="_blank">🌿 مشاهده سایت →</a>
+    </div>
+
+    <div class="tabs">
+        <button class="tab active" onclick="switchTab('tests')">📋 تست‌ها</button>
+        <button class="tab" onclick="switchTab('books')">📚 کتاب‌ها</button>
+        <button class="tab" onclick="switchTab('magazines')">📰 مجلات</button>
+        <button class="tab" onclick="switchTab('slider')">🖼️ اسلایدر</button>
+        <button class="tab" onclick="switchTab('categories')">📂 دسته‌بندی</button>
+        <button class="tab" onclick="switchTab('reviews')">⭐ نظرات</button>
+        <button class="tab" onclick="switchTab('header')">🔝 هدر</button>
+        <button class="tab" onclick="switchTab('footer')">🔗 فوتر</button>
+        <button class="tab" onclick="switchTab('settings')">⚙️ تنظیمات</button>
+        <button class="tab" onclick="switchTab('export')">📥 پشتیبان</button>
+    </div>
+
+    <!-- ==================== تست‌ها ==================== -->
+    <div class="panel active" id="panel-tests">
+        <h2>📋 مدیریت تست‌ها</h2>
+        <div id="testForm" style="display:none">
+            <h3 id="testFormTitle">➕ افزودن تست جدید</h3>
+            <input type="hidden" id="testId">
+            <div class="form-row-3">
+                <div class="form-group"><label>نام تست *</label><input type="text" id="testName" placeholder="مثلاً: تست هوش هیجانی"></div>
+                <div class="form-group"><label>دسته‌بندی</label><select id="testCategory"></select></div>
+                <div class="form-group"><label>قیمت (تومان) — ۰ = رایگان</label><input type="number" id="testPrice" value="0" min="0"></div>
+            </div>
+            <div class="form-row">
+                <div class="form-group"><label>رده سنی</label><input type="text" id="testAge" placeholder="مثلاً: ۱۸+ یا ۱۲-۱۸"></div>
+                <div class="form-group"><label>زمان تقریبی</label><input type="text" id="testDuration" placeholder="مثلاً: ۱۰ دقیقه"></div>
+            </div>
+            <div class="form-group"><label>توضیحات کوتاه (۲ خط اول در صفحه جزئیات)</label><textarea id="testDescription" class="rtl" style="height:60px" placeholder="توضیح کوتاه..."></textarea></div>
+            <div class="form-group"><label>تصویر تست</label><input type="file" accept="image/*" id="testImageFile" onchange="previewImage(this,'testImagePreview')"><img id="testImagePreview" class="image-preview"></div>
+            <div class="form-group"><label>JSON سوالات</label><textarea id="testQuestionsJson" placeholder='[{"text":"سوال","options":[{"s":0,"t":"گزینه"}]}]'></textarea></div>
+            <div class="form-group"><label>JSON تحلیل نتایج</label><textarea id="testAnalysisJson" placeholder='{"scoring_type":"sum","results":[...]}'></textarea></div>
+            <div class="form-group"><label>عکس سوالات (بعد از ذخیره اولیه)</label><div id="qImagesEditor"></div></div>
+
+            <h3>📝 محتوای پیشرفته</h3>
+            <div style="margin-bottom:10px;font-size:12px;color:var(--text-secondary)">بلاک‌های زیر در تب «توضیحات» صفحه جزئیات نمایش داده می‌شوند</div>
+            <div id="testRichDesc"></div>
+            <button class="btn btn-outline" onclick="addContentBlock('testRichDesc')">+ افزودن بلاک به توضیحات</button>
+
+            <div style="margin-top:12px;font-size:12px;color:var(--text-secondary)">بلاک‌های زیر در تب «اعتبار آزمون» نمایش داده می‌شوند</div>
+            <div id="testRichValidity"></div>
+            <button class="btn btn-outline" onclick="addContentBlock('testRichValidity')">+ افزودن بلاک به اعتبار</button>
+
+            <div style="margin-top:12px;font-size:12px;color:var(--text-secondary)">بلاک‌های زیر در تب «سوالات متداول» نمایش داده می‌شوند</div>
+            <div id="testRichFaq"></div>
+            <button class="btn btn-outline" onclick="addContentBlock('testRichFaq')">+ افزودن بلاک به FAQ</button>
+
+            <div style="margin-top:18px;display:flex;gap:8px;flex-wrap:wrap">
+                <button class="btn btn-success" onclick="saveTest()">💾 ذخیره تست</button>
+                <button class="btn btn-outline" onclick="cancelTestForm()">انصراف</button>
+            </div>
+        </div>
+        <button class="btn btn-primary" id="btnAddTest" onclick="showTestForm()">➕ افزودن تست جدید</button>
+        <h3 style="margin-top:20px">تست‌های موجود</h3>
+        <div id="testList"></div>
+    </div>
+
+    <!-- ==================== کتاب‌ها ==================== -->
+    <div class="panel" id="panel-books">
+        <h2>📚 مدیریت کتاب‌ها</h2>
+        <div id="bookForm" style="display:none">
+            <h3 id="bookFormTitle">➕ افزودن کتاب جدید</h3>
+            <input type="hidden" id="bookId">
+            <div class="form-row-3">
+                <div class="form-group"><label>عنوان کتاب *</label><input type="text" id="bookTitle"></div>
+                <div class="form-group"><label>دسته‌بندی</label><select id="bookCategory"></select></div>
+                <div class="form-group"><label>قیمت (تومان) — ۰ = رایگان</label><input type="number" id="bookPrice" value="0" min="0"></div>
+            </div>
+            <div class="form-row">
+                <div class="form-group"><label>لینک دانلود</label><input type="text" id="bookLink" placeholder="https://..."></div>
+            </div>
+            <div class="form-group"><label>توضیحات</label><textarea id="bookDescription" class="rtl" style="height:80px"></textarea></div>
+            <div class="form-group"><label>تصویر کتاب</label><input type="file" accept="image/*" id="bookImageFile" onchange="previewImage(this,'bookImagePreview')"><img id="bookImagePreview" class="image-preview"></div>
+            <h3>📝 محتوای پیشرفته کتاب</h3>
+            <div id="bookRichContent"></div>
+            <button class="btn btn-outline" onclick="addContentBlock('bookRichContent')">+ افزودن بلاک</button>
+            <div style="margin-top:18px;display:flex;gap:8px">
+                <button class="btn btn-success" onclick="saveBook()">💾 ذخیره کتاب</button>
+                <button class="btn btn-outline" onclick="cancelBookForm()">انصراف</button>
+            </div>
+        </div>
+        <button class="btn btn-primary" id="btnAddBook" onclick="showBookForm()">➕ افزودن کتاب جدید</button>
+        <h3 style="margin-top:20px">کتاب‌های موجود</h3>
+        <div id="bookList"></div>
+    </div>
+
+    <!-- ==================== مجلات ==================== -->
+    <div class="panel" id="panel-magazines">
+        <h2>📰 مدیریت مجلات</h2>
+        <div id="magForm" style="display:none">
+            <h3 id="magFormTitle">➕ افزودن مجله جدید</h3>
+            <input type="hidden" id="magId">
+            <div class="form-row">
+                <div class="form-group"><label>عنوان *</label><input type="text" id="magTitle"></div>
+                <div class="form-group"><label>دسته‌بندی</label><select id="magCategory"></select></div>
+            </div>
+            <div class="form-group"><label>خلاصه</label><textarea id="magContent" class="rtl" style="height:60px"></textarea></div>
+            <div class="form-group"><label>تصویر مجله</label><input type="file" accept="image/*" id="magImageFile" onchange="previewImage(this,'magImagePreview')"><img id="magImagePreview" class="image-preview"></div>
+            <h3>📝 محتوای پیشرفته مجله</h3>
+            <div id="magRichContent"></div>
+            <button class="btn btn-outline" onclick="addContentBlock('magRichContent')">+ افزودن بلاک</button>
+            <div style="margin-top:18px;display:flex;gap:8px">
+                <button class="btn btn-success" onclick="saveMagazine()">💾 ذخیره مجله</button>
+                <button class="btn btn-outline" onclick="cancelMagForm()">انصراف</button>
+            </div>
+        </div>
+        <button class="btn btn-primary" id="btnAddMag" onclick="showMagForm()">➕ افزودن مجله جدید</button>
+        <h3 style="margin-top:20px">مجلات موجود</h3>
+        <div id="magList"></div>
+    </div>
+
+    <!-- ==================== اسلایدر ==================== -->
+    <div class="panel" id="panel-slider">
+        <h2>🖼️ اسلایدر صفحه اصلی</h2>
+        <p style="font-size:12px;color:var(--text-secondary);margin-bottom:14px">تصاویر تمام‌صفحه در بالای صفحه اصلی</p>
+        <div id="sliderEditor"></div>
+        <button class="btn btn-primary" onclick="addSlide()">➕ افزودن اسلاید</button>
+        <button class="btn btn-success" onclick="saveSlider()" style="margin-top:10px">💾 ذخیره اسلایدر</button>
+    </div>
+
+    <!-- ==================== دسته‌بندی ==================== -->
+    <div class="panel" id="panel-categories">
+        <h2>📂 مدیریت دسته‌بندی‌ها</h2>
+        <p style="font-size:12px;color:var(--text-secondary);margin-bottom:14px">روی آیکون کلیک کنید تا ایموجی یا عکس جدید انتخاب کنید</p>
+        <div id="catManager"></div>
+    </div>
+
+    <!-- ==================== نظرات ==================== -->
+    <div class="panel" id="panel-reviews">
+        <h2>⭐ مدیریت نظرات</h2>
+        <div class="form-row">
+            <div class="form-group"><label>نام</label><input type="text" id="reviewName"></div>
+            <div class="form-group"><label>امتیاز (۱-۵)</label><input type="number" id="reviewStars" min="1" max="5" value="5"></div>
+        </div>
+        <div class="form-group"><label>متن نظر</label><textarea id="reviewText" class="rtl" style="height:70px"></textarea></div>
+        <button class="btn btn-success" onclick="addReview()">➕ افزودن نظر</button>
+        <h3 style="margin-top:20px">نظرات موجود</h3>
+        <div id="reviewList"></div>
+    </div>
+
+    <!-- ==================== هدر ==================== -->
+    <div class="panel" id="panel-header">
+        <h2>🔝 مدیریت لینک‌های هدر</h2>
+        <p style="font-size:12px;color:var(--text-secondary);margin-bottom:14px">لینک‌هایی که در نوار بالای سایت نمایش داده می‌شوند</p>
+        <div id="headerEditor"></div>
+        <button class="btn btn-success" onclick="saveHeader()" style="margin-top:10px">💾 ذخیره هدر</button>
+    </div>
+
+    <!-- ==================== فوتر ==================== -->
+    <div class="panel" id="panel-footer">
+        <h2>🔗 مدیریت فوتر</h2>
+        <div id="footerEditor"></div>
+        <button class="btn btn-success" onclick="saveFooter()" style="margin-top:10px">💾 ذخیره فوتر</button>
+    </div>
+
+    <!-- ==================== تنظیمات ==================== -->
+    <div class="panel" id="panel-settings">
+        <h2>⚙️ تنظیمات کلی</h2>
+        <div class="form-row">
+            <div class="form-group"><label>لوگوی سایت (ایموجی یا عکس)</label>
+                <div style="display:flex;align-items:center;gap:10px">
+                    <input type="text" id="settingLogo" placeholder="🌿" style="flex:1">
+                    <input type="file" accept="image/*" id="settingLogoFile" onchange="previewImage(this,'settingLogoPreview')" style="display:none">
+                    <button class="btn btn-outline" onclick="document.getElementById('settingLogoFile').click()">📷 عکس</button>
+                </div>
+                <img id="settingLogoPreview" class="image-preview" style="max-width:80px;max-height:80px">
+                <small style="color:var(--text-secondary)">می‌توانید ایموجی وارد کنید یا عکس آپلود کنید</small>
+            </div>
+            <div class="form-group"><label>متن درباره ما (فوتر موبایل)</label><input type="text" id="settingAbout" placeholder="درباره ما"></div>
+        </div>
+        <div class="form-row-3">
+            <div class="form-group"><label>تعداد آخرین تست‌ها</label><input type="number" id="settingTestsCount" min="1" max="20"></div>
+            <div class="form-group"><label>تعداد آخرین کتاب‌ها</label><input type="number" id="settingBooksCount" min="1" max="20"></div>
+            <div class="form-group"><label>تعداد مجلات</label><input type="number" id="settingMagCount" min="1" max="10"></div>
+        </div>
+        <button class="btn btn-success" onclick="saveSettings()">💾 ذخیره تنظیمات</button>
+    </div>
+
+    <!-- ==================== پشتیبان ==================== -->
+    <div class="panel" id="panel-export">
+        <h2>📥 پشتیبان‌گیری</h2>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn btn-primary" onclick="exportDB()">📥 دانلود پشتیبان</button>
+            <button class="btn btn-outline" onclick="document.getElementById('importFile').click()">📤 بازیابی</button>
+            <input type="file" id="importFile" accept=".json" style="display:none" onchange="importDB(this)">
+            <button class="btn btn-danger" onclick="if(confirm('همه داده‌ها حذف شوند؟')){localStorage.clear();location.reload()}">🗑️ حذف همه</button>
+        </div>
+    </div>
+</div>
+
+<script>
+const DB_KEY = 'psych_tests_db';
+const DEFAULT_DB = {
+    tests:[], books:[], magazines:[], reviews:[],
+    categories:{tests:[],books:[],magazines:[]},
+    hero_slides:[{bg:'linear-gradient(135deg,#0A1628,#0E8C6A,#21FFCE)',title:'خودت را عمیق‌تر بشناس',desc:'تست‌های روانشناسی معتبر'}],
+    header_links:[{text:'خانه',url:'#home'},{text:'تست‌ها',url:'#tests'},{text:'کتاب‌ها',url:'#books'},{text:'مجله',url:'#magazines'},{text:'تماس',url:'#contact'}],
+    footer_links:[{title:'دسترسی',links:[{text:'خانه',url:'#home'},{text:'تست‌ها',url:'#tests'}]},{title:'ارتباط',links:[{text:'تماس',url:'#contact'}]}],
+    display_counts:{tests:5,books:4,magazines:4},
+    site_logo:'🌿', about_text:'درباره ما'
+};
+function getDB(){try{return JSON.parse(localStorage.getItem(DB_KEY)||'{}')}catch(e){return{}}}
+function mergeDefaults(db){const def=JSON.parse(JSON.stringify(DEFAULT_DB));return Object.assign(def,db)}
+let DB = mergeDefaults(getDB());
+function saveDB(){localStorage.setItem(DB_KEY,JSON.stringify(DB))}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).substr(2,7)}
+function previewImage(input,previewId){const f=input.files[0];if(!f)return;const r=new FileReader();r.onload=e=>document.getElementById(previewId).src=e.target.result;r.readAsDataURL(f)}
+
+// ==================== تب‌ها ====================
+function switchTab(name){
+    document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+    event.target.classList.add('active');document.getElementById('panel-'+name).classList.add('active');
+    if(name==='tests')renderTestList();
+    if(name==='books')renderBookList();
+    if(name==='magazines')renderMagList();
+    if(name==='slider')renderSliderEditor();
+    if(name==='categories')renderCatManager();
+    if(name==='reviews')renderReviewList();
+    if(name==='header')renderHeaderEditor();
+    if(name==='footer')renderFooterEditor();
+    if(name==='settings')loadSettings();
+}
+
+// ==================== تست‌ها ====================
+function showTestForm(test=null){
+    document.getElementById('testForm').style.display='block';document.getElementById('btnAddTest').style.display='none';
+    document.getElementById('testFormTitle').textContent=test?'✏️ ویرایش تست':'➕ افزودن تست جدید';
+    document.getElementById('testId').value=test?test.id:'';
+    document.getElementById('testName').value=test?test.name:'';
+    document.getElementById('testPrice').value=test?(test.price||0):0;
+    document.getElementById('testAge').value=test?test.ageRange||'':'';
+    document.getElementById('testDuration').value=test?test.duration||'':'';
+    document.getElementById('testDescription').value=test?test.description||'':'';
+    document.getElementById('testQuestionsJson').value=test?JSON.stringify(test.testJson?.questions||[],null,2):'';
+    document.getElementById('testAnalysisJson').value=test?JSON.stringify(test.analysisJson||{},null,2):'';
+    document.getElementById('testImagePreview').src=test?.image||'';
+    document.getElementById('testCategory').innerHTML=DB.categories.tests.map(c=>`<option value="${c.name||c}" ${test&&test.category===(c.name||c)?'selected':''}>${c.name||c}</option>`).join('');
+    renderQImagesEditor(test);
+    renderRichContentEditor('testRichDesc',test?.richContent?.desc||[]);
+    renderRichContentEditor('testRichValidity',test?.richContent?.validity||[]);
+    renderRichContentEditor('testRichFaq',test?.richContent?.faq||[]);
+}
+function cancelTestForm(){document.getElementById('testForm').style.display='none';document.getElementById('btnAddTest').style.display=''}
+function renderQImagesEditor(test){
+    const c=document.getElementById('qImagesEditor');
+    if(!test||!test.testJson?.questions){c.innerHTML='<p style="font-size:11px;color:var(--text-secondary)">بعد از ذخیره اولیه، می‌توانید برای هر سوال عکس اضافه کنید</p>';return}
+    c.innerHTML=test.testJson.questions.map((q,i)=>`<div class="question-editor"><div class="qe-header">سوال ${i+1}: ${(q.text||'').substring(0,60)}...</div><div class="img-row"><input type="file" accept="image/*" onchange="updateQImage(this,${i})">${q.image?`<img src="${q.image}">`:''}</div></div>`).join('');
+}
+function updateQImage(input,i){const f=input.files[0];if(!f)return;const r=new FileReader();r.onload=e=>{const img=input.parentElement.querySelector('img');if(img)img.src=e.target.result;else{const ni=document.createElement('img');ni.src=e.target.result;input.parentElement.appendChild(ni)}};r.readAsDataURL(f)}
+function renderRichContentEditor(cid,blocks){
+    document.getElementById(cid).innerHTML=(blocks||[]).map((b,i)=>`<div class="content-block" data-type="${b.type||'text'}" data-value="${b.value||''}"><select onchange="this.parentElement.dataset.type=this.value"><option value="text" ${(b.type||'text')==='text'?'selected':''}>متن</option><option value="image" ${b.type==='image'?'selected':''}>عکس</option></select>${(b.type||'text')==='text'?`<input type="text" value="${b.value||''}" placeholder="متن..." onchange="this.parentElement.dataset.value=this.value">`:`<input type="file" accept="image/*" onchange="handleRichImage(this)">${b.value?`<img src="${b.value}">`:''}`}<button class="btn btn-danger" onclick="this.parentElement.remove()">🗑️</button></div>`).join('');
+}
+function addContentBlock(cid){const d=document.createElement('div');d.className='content-block';d.dataset.type='text';d.innerHTML=`<select onchange="this.parentElement.dataset.type=this.value"><option value="text">متن</option><option value="image">عکس</option></select><input type="text" placeholder="متن..." onchange="this.parentElement.dataset.value=this.value"><button class="btn btn-danger" onclick="this.parentElement.remove()">🗑️</button>`;document.getElementById(cid).appendChild(d)}
+function handleRichImage(input){const f=input.files[0];if(!f)return;const r=new FileReader();r.onload=e=>{const img=input.parentElement.querySelector('img');if(img)img.src=e.target.result;else{const ni=document.createElement('img');ni.src=e.target.result;input.parentElement.appendChild(ni)}input.parentElement.dataset.value=e.target.result};r.readAsDataURL(f)}
+function collectRichContent(cid){
+    const blocks=[];
+    document.getElementById(cid).querySelectorAll('.content-block').forEach(b=>{
+        const type=b.dataset.type||'text';
+        const val=type==='text'?(b.querySelector('input[type="text"]')?.value||b.dataset.value||''):(b.querySelector('img')?.src||b.dataset.value||'');
+        if(val)blocks.push({type,value:val});
+    });
+    return blocks;
+}
+function saveTest(){
+    const id=document.getElementById('testId').value||uid();
+    const name=document.getElementById('testName').value.trim();
+    if(!name)return alert('نام تست الزامی است');
+    let questions=[],analysis={};
+    try{questions=JSON.parse(document.getElementById('testQuestionsJson').value)}catch(e){return alert('خطا در JSON سوالات')}
+    try{analysis=JSON.parse(document.getElementById('testAnalysisJson').value)}catch(e){return alert('خطا در JSON تحلیل')}
+    const existing=DB.tests.find(t=>t.id===id);
+    let image=existing?.image||'';
+    const imgFile=document.getElementById('testImageFile');
+    if(imgFile.files[0])image=document.getElementById('testImagePreview').src;
+    const qImgs=document.getElementById('qImagesEditor').querySelectorAll('input[type="file"]');
+    qImgs.forEach((inp,i)=>{if(inp.files[0]&&questions[i])questions[i].image=inp.parentElement.querySelector('img')?.src||questions[i].image});
+    const test={
+        id,name,
+        category:document.getElementById('testCategory').value,
+        price:parseInt(document.getElementById('testPrice').value)||0,
+        ageRange:document.getElementById('testAge').value,
+        duration:document.getElementById('testDuration').value,
+        description:document.getElementById('testDescription').value,
+        image,questionCount:questions.length,
+        testJson:{test_metadata:{title:name,scoring:analysis.scoring_type||'sum'},questions},
+        analysisJson:analysis,
+        richContent:{desc:collectRichContent('testRichDesc'),validity:collectRichContent('testRichValidity'),faq:collectRichContent('testRichFaq')},
+        createdAt:existing?.createdAt||new Date().toISOString()
+    };
+    if(existing)DB.tests=DB.tests.map(t=>t.id===id?test:t);else DB.tests.push(test);
+    saveDB();cancelTestForm();renderTestList();alert('✅ تست ذخیره شد');
+}
+function renderTestList(){
+    document.getElementById('testList').innerHTML=DB.tests.length?DB.tests.map(t=>`
+        <div class="list-item">
+            ${t.image?`<img src="${t.image}">`:''}
+            <div class="info">
+                <strong>${t.name}</strong>
+                <span>${t.category||''} | ${t.questionCount} سوال | ${t.ageRange||''} | ${t.duration||''} | <span class="price-indicator ${(t.price||0)==0?'price-free':'price-paid'}">${(t.price||0)==0?'رایگان':t.price+' تومان'}</span></span>
+            </div>
+            <div class="actions">
+                <button class="btn btn-outline" onclick="editTest('${t.id}')">✏️ ویرایش</button>
+                <button class="btn btn-danger" onclick="if(confirm('حذف؟')){DB.tests=DB.tests.filter(x=>x.id!=='${t.id}');saveDB();renderTestList()}">🗑️ حذف</button>
+            </div>
+        </div>`).join(''):'<div class="empty-state">هیچ تستی ثبت نشده</div>';
+}
+function editTest(id){const t=DB.tests.find(x=>x.id===id);if(t)showTestForm(t)}
+
+// ==================== کتاب‌ها ====================
+function showBookForm(book=null){
+    document.getElementById('bookForm').style.display='block';document.getElementById('btnAddBook').style.display='none';
+    document.getElementById('bookFormTitle').textContent=book?'✏️ ویرایش کتاب':'➕ افزودن کتاب جدید';
+    document.getElementById('bookId').value=book?book.id:'';
+    document.getElementById('bookTitle').value=book?book.title:'';
+    document.getElementById('bookPrice').value=book?(book.price||0):0;
+    document.getElementById('bookLink').value=book?book.link||'':'';
+    document.getElementById('bookDescription').value=book?book.description||'':'';
+    document.getElementById('bookImagePreview').src=book?.image||'';
+    document.getElementById('bookCategory').innerHTML=DB.categories.books.map(c=>`<option value="${c.name||c}" ${book&&book.category===(c.name||c)?'selected':''}>${c.name||c}</option>`).join('');
+    renderRichContentEditor('bookRichContent',book?.richContent||[]);
+}
+function cancelBookForm(){document.getElementById('bookForm').style.display='none';document.getElementById('btnAddBook').style.display=''}
+function saveBook(){
+    const id=document.getElementById('bookId').value||uid();
+    const title=document.getElementById('bookTitle').value.trim();
+    if(!title)return alert('عنوان کتاب الزامی است');
+    const existing=DB.books.find(b=>b.id===id);
+    let image=existing?.image||'';
+    const imgFile=document.getElementById('bookImageFile');
+    if(imgFile.files[0])image=document.getElementById('bookImagePreview').src;
+    const book={
+        id,title,
+        category:document.getElementById('bookCategory').value,
+        price:parseInt(document.getElementById('bookPrice').value)||0,
+        link:document.getElementById('bookLink').value,
+        description:document.getElementById('bookDescription').value,
+        image,
+        richContent:collectRichContent('bookRichContent'),
+        createdAt:existing?.createdAt||new Date().toISOString()
+    };
+    if(existing)DB.books=DB.books.map(b=>b.id===id?book:b);else DB.books.push(book);
+    saveDB();cancelBookForm();renderBookList();alert('✅ کتاب ذخیره شد');
+}
+function renderBookList(){
+    document.getElementById('bookList').innerHTML=DB.books.length?DB.books.map(b=>`
+        <div class="list-item">
+            ${b.image?`<img src="${b.image}">`:''}
+            <div class="info">
+                <strong>${b.title}</strong>
+                <span>${b.category||''} | <span class="price-indicator ${(b.price||0)==0?'price-free':'price-paid'}">${(b.price||0)==0?'رایگان':b.price+' تومان'}</span></span>
+            </div>
+            <div class="actions">
+                <button class="btn btn-outline" onclick="editBook('${b.id}')">✏️ ویرایش</button>
+                <button class="btn btn-danger" onclick="if(confirm('حذف؟')){DB.books=DB.books.filter(x=>x.id!=='${b.id}');saveDB();renderBookList()}">🗑️ حذف</button>
+            </div>
+        </div>`).join(''):'<div class="empty-state">هیچ کتابی ثبت نشده</div>';
+}
+function editBook(id){const b=DB.books.find(x=>x.id===id);if(b)showBookForm(b)}
+
+// ==================== مجلات ====================
+function showMagForm(mag=null){
+    document.getElementById('magForm').style.display='block';document.getElementById('btnAddMag').style.display='none';
+    document.getElementById('magFormTitle').textContent=mag?'✏️ ویرایش مجله':'➕ افزودن مجله جدید';
+    document.getElementById('magId').value=mag?mag.id:'';
+    document.getElementById('magTitle').value=mag?mag.title:'';
+    document.getElementById('magContent').value=mag?mag.content||'':'';
+    document.getElementById('magImagePreview').src=mag?.image||'';
+    document.getElementById('magCategory').innerHTML=DB.categories.magazines.map(c=>`<option value="${c.name||c}" ${mag&&mag.category===(c.name||c)?'selected':''}>${c.name||c}</option>`).join('');
+    renderRichContentEditor('magRichContent',mag?.richContent||[]);
+}
+function cancelMagForm(){document.getElementById('magForm').style.display='none';document.getElementById('btnAddMag').style.display=''}
+function saveMagazine(){
+    const id=document.getElementById('magId').value||uid();
+    const title=document.getElementById('magTitle').value.trim();
+    if(!title)return alert('عنوان مجله الزامی است');
+    const existing=DB.magazines.find(m=>m.id===id);
+    let image=existing?.image||'';
+    const imgFile=document.getElementById('magImageFile');
+    if(imgFile.files[0])image=document.getElementById('magImagePreview').src;
+    const mag={
+        id,title,
+        category:document.getElementById('magCategory').value,
+        content:document.getElementById('magContent').value,
+        image,
+        richContent:collectRichContent('magRichContent'),
+        createdAt:existing?.createdAt||new Date().toISOString()
+    };
+    if(existing)DB.magazines=DB.magazines.map(m=>m.id===id?mag:m);else DB.magazines.push(mag);
+    saveDB();cancelMagForm();renderMagList();alert('✅ مجله ذخیره شد');
+}
+function renderMagList(){
+    document.getElementById('magList').innerHTML=DB.magazines.length?DB.magazines.map(m=>`
+        <div class="list-item">
+            ${m.image?`<img src="${m.image}">`:''}
+            <div class="info"><strong>${m.title}</strong><span>${m.category||''}</span></div>
+            <div class="actions">
+                <button class="btn btn-outline" onclick="editMag('${m.id}')">✏️ ویرایش</button>
+                <button class="btn btn-danger" onclick="if(confirm('حذف؟')){DB.magazines=DB.magazines.filter(x=>x.id!=='${m.id}');saveDB();renderMagList()}">🗑️ حذف</button>
+            </div>
+        </div>`).join(''):'<div class="empty-state">هیچ مجله‌ای ثبت نشده</div>';
+}
+function editMag(id){const m=DB.magazines.find(x=>x.id===id);if(m)showMagForm(m)}
+
+// ==================== اسلایدر ====================
+function renderSliderEditor(){
+    const slides=DB.hero_slides||[];
+    document.getElementById('sliderEditor').innerHTML=slides.length?slides.map((s,i)=>`
+        <div class="slide-editor">
+            <img src="${s.bg&&s.bg.startsWith('data:')?s.bg:'data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22140%22 height=%2280%22><rect fill=%22%230E8C6A%22 width=%22140%22 height=%2280%22/></svg>'}">
+            <div class="slide-info">
+                <input type="text" value="${s.title||''}" placeholder="عنوان اسلاید" onchange="DB.hero_slides[${i}].title=this.value" style="width:100%;padding:8px;border:1px solid var(--border);border-radius:4px;font-family:var(--font);font-size:12px">
+                <input type="text" value="${s.desc||''}" placeholder="توضیح" onchange="DB.hero_slides[${i}].desc=this.value" style="width:100%;padding:8px;border:1px solid var(--border);border-radius:4px;font-family:var(--font);font-size:12px">
+                <small style="color:var(--text-secondary)">تصویر پس‌زمینه:</small>
+                <input type="file" accept="image/*" onchange="updateSlideBg(this,${i})" style="font-size:11px">
+            </div>
+            <button class="btn btn-danger" onclick="DB.hero_slides.splice(${i},1);renderSliderEditor()">🗑️ حذف</button>
+        </div>`).join(''):'<div class="empty-state">اسلایدی ثبت نشده</div>';
+}
+function addSlide(){if(!DB.hero_slides)DB.hero_slides=[];DB.hero_slides.push({bg:'linear-gradient(135deg,#0A1628,#0E8C6A,#21FFCE)',title:'اسلاید جدید',desc:'توضیح اسلاید'});renderSliderEditor()}
+function updateSlideBg(input,i){const f=input.files[0];if(!f)return;const r=new FileReader();r.onload=e=>{DB.hero_slides[i].bg=e.target.result;renderSliderEditor()};r.readAsDataURL(f)}
+function saveSlider(){saveDB();alert('✅ اسلایدر ذخیره شد')}
+
+// ==================== دسته‌بندی‌ها ====================
+function renderCatManager(){
+    for(const t of['tests','books','magazines']){if(!DB.categories[t])DB.categories[t]=[];if(DB.categories[t].length>0&&typeof DB.categories[t][0]==='string')DB.categories[t]=DB.categories[t].map(c=>({name:c,icon:'📌'}))}
+    let h='';
+    const types=[{key:'tests',label:'تست‌ها'},{key:'books',label:'کتاب‌ها'},{key:'magazines',label:'مجلات'}];
+    types.forEach(type=>{
+        const cats=DB.categories[type.key]||[];
+        h+=`<h3>${type.label}</h3><div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px">`;
+        cats.forEach((cat,i)=>{
+            const icon=cat.icon||'📌',isImg=icon.startsWith('data:image');
+            h+=`<span class="badge"><button class="cat-icon-btn" onclick="changeCatIcon('${type.key}',${i})" title="تغییر آیکون">${isImg?`<img src="${icon}">`:`<span style="font-size:16px">${icon}</span>`}</button>${cat.name||cat}<span class="remove" onclick="removeCategory('${type.key}',${i})">×</span></span>`;
+        });
+        h+=`</div><div style="display:flex;gap:8px;align-items:center;margin-bottom:14px"><input type="text" id="newCat_${type.key}" placeholder="دسته جدید..." style="width:180px;padding:8px 12px;border:1px solid var(--border);border-radius:var(--radius-sm);font-family:var(--font);font-size:12px"><button class="btn btn-success" onclick="addCategory('${type.key}')">➕ افزودن</button></div>`;
+    });
+    document.getElementById('catManager').innerHTML=h;
+}
+function addCategory(tk){const inp=document.getElementById('newCat_'+tk);const name=inp.value.trim();if(!name)return;if(!DB.categories[tk])DB.categories[tk]=[];const exists=DB.categories[tk].some(c=>(c.name||c)===name);if(!exists){DB.categories[tk].push({name,icon:'📌'});saveDB();renderCatManager()}inp.value=''}
+function removeCategory(tk,i){if(confirm('حذف شود؟')){DB.categories[tk].splice(i,1);saveDB();renderCatManager()}}
+function changeCatIcon(tk,i){
+    const cat=DB.categories[tk][i];
+    const choice=prompt('آیکون:\n• یه ایموجی وارد کن (مثلاً 🧠)\n• یا کلمه «عکس» رو بنویس تا فایل آپلود کنی\n• خالی بذار تا 📌 باشه',cat.icon||'📌');
+    if(choice===null)return;
+    if(choice.toLowerCase()==='عکس'){
+        const inp=document.createElement('input');inp.type='file';inp.accept='image/*';
+        inp.onchange=function(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=function(ev){cat.icon=ev.target.result;saveDB();renderCatManager()};r.readAsDataURL(f)};
+        inp.click();
+    }else{cat.icon=choice.trim()||'📌';saveDB();renderCatManager()}
+}
+
+// ==================== نظرات ====================
+function addReview(){const n=document.getElementById('reviewName').value.trim();const t=document.getElementById('reviewText').value.trim();if(!n||!t)return alert('نام و متن الزامی');DB.reviews.push({id:uid(),name:n,text:t,stars:parseInt(document.getElementById('reviewStars').value)||5});saveDB();renderReviewList();document.getElementById('reviewName').value='';document.getElementById('reviewText').value=''}
+function renderReviewList(){document.getElementById('reviewList').innerHTML=DB.reviews.length?DB.reviews.map(r=>`<div class="list-item"><div class="info"><strong>${r.name}</strong><span>${'⭐'.repeat(r.stars)} — ${r.text}</span></div><div class="actions"><button class="btn btn-danger" onclick="if(confirm('حذف؟')){DB.reviews=DB.reviews.filter(x=>x.id!=='${r.id}');saveDB();renderReviewList()}">🗑️</button></div></div>`).join(''):'<div class="empty-state">نظری ثبت نشده</div>'}
+
+// ==================== هدر ====================
+function renderHeaderEditor(){
+    const links=DB.header_links||DEFAULT_DB.header_links;
+    document.getElementById('headerEditor').innerHTML=links.map((l,i)=>`<div class="header-link-editor"><input type="text" value="${l.text}" placeholder="متن لینک" onchange="DB.header_links[${i}].text=this.value"><input type="text" value="${l.url}" placeholder="آدرس (مثلاً #home)" onchange="DB.header_links[${i}].url=this.value"><button class="btn btn-danger" onclick="DB.header_links.splice(${i},1);renderHeaderEditor()">🗑️</button></div>`).join('')+'<button class="btn btn-outline" onclick="DB.header_links.push({text:\'لینک جدید\',url:\'#\'});renderHeaderEditor()">+ افزودن لینک</button>';
+}
+function saveHeader(){saveDB();alert('✅ هدر ذخیره شد')}
+
+// ==================== فوتر ====================
+function renderFooterEditor(){
+    document.getElementById('footerEditor').innerHTML=(DB.footer_links||[]).map((col,i)=>`<div class="footer-col-editor"><h4>ستون ${i+1}: <input type="text" value="${col.title}" onchange="DB.footer_links[${i}].title=this.value" style="width:160px;padding:6px;border:1px solid var(--border);border-radius:4px;font-family:var(--font);font-size:12px"> <button class="btn btn-danger" onclick="DB.footer_links.splice(${i},1);renderFooterEditor()">🗑️ حذف ستون</button></h4>${col.links.map((l,j)=>`<div class="footer-link-row"><input type="text" value="${l.text}" placeholder="متن" onchange="DB.footer_links[${i}].links[${j}].text=this.value"><input type="text" value="${l.url}" placeholder="لینک" onchange="DB.footer_links[${i}].links[${j}].url=this.value"><button class="btn btn-danger" onclick="DB.footer_links[${i}].links.splice(${j},1);renderFooterEditor()">🗑️</button></div>`).join('')}<button class="btn btn-outline" onclick="DB.footer_links[${i}].links.push({text:'جدید',url:'#'});renderFooterEditor()">+ لینک جدید</button></div>`).join('')+'<button class="btn btn-primary" onclick="DB.footer_links.push({title:\'ستون جدید\',links:[{text:\'لینک\',url:\'#\'}]});renderFooterEditor()">+ افزودن ستون</button>';
+}
+function saveFooter(){saveDB();alert('✅ فوتر ذخیره شد')}
+
+// ==================== تنظیمات ====================
+function loadSettings(){
+    document.getElementById('settingLogo').value=DB.site_logo||'🌿';
+    document.getElementById('settingAbout').value=DB.about_text||'درباره ما';
+    document.getElementById('settingTestsCount').value=DB.display_counts?.tests||5;
+    document.getElementById('settingBooksCount').value=DB.display_counts?.books||4;
+    document.getElementById('settingMagCount').value=DB.display_counts?.magazines||4;
+}
+function saveSettings(){
+    const logoFile=document.getElementById('settingLogoFile');
+    if(logoFile.files[0]){const r=new FileReader();r.onload=function(e){DB.site_logo=e.target.result;finalizeSettings()};r.readAsDataURL(logoFile.files[0])}
+    else{DB.site_logo=document.getElementById('settingLogo').value.trim()||'🌿';finalizeSettings()}
+}
+function finalizeSettings(){
+    DB.about_text=document.getElementById('settingAbout').value.trim()||'درباره ما';
+    DB.display_counts.tests=parseInt(document.getElementById('settingTestsCount').value)||5;
+    DB.display_counts.books=parseInt(document.getElementById('settingBooksCount').value)||4;
+    DB.display_counts.magazines=parseInt(document.getElementById('settingMagCount').value)||4;
+    saveDB();alert('✅ تنظیمات ذخیره شد');
+}
+
+// ==================== پشتیبان ====================
+function exportDB(){const blob=new Blob([JSON.stringify(DB,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='baghe_aramseh_backup.json';a.click()}
+function importDB(input){const f=input.files[0];if(!f)return;const r=new FileReader();r.onload=e=>{try{DB=mergeDefaults(JSON.parse(e.target.result));saveDB();alert('✅ بازیابی شد');location.reload()}catch(err){alert('فایل نامعتبر')}};r.readAsText(f)}
+
+// ==================== راه‌اندازی ====================
+renderTestList();
+loadSettings();
+</script>
+</body>
+</html>
